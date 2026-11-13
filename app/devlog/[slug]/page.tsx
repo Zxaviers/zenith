@@ -20,7 +20,7 @@ export async function generateMetadata({
   const post = devlogPosts.find((p) => p.slug === slug)
   if (!post) return {}
   return {
-    title: `${post.title} | Zenith Devlog`,
+    title: `${post.title} | Devlog`,
     description: post.excerpt,
   }
 }
@@ -38,7 +38,7 @@ export default async function DevlogPostPage({
   return (
     <>
       <GlobalStarfield starCount={130} />
-      <section className="relative z-10 px-4 sm:px-6 py-24 scroll-mt-24 min-h-screen">
+      <section id="main-content" tabIndex={-1} className="relative z-10 outline-none px-4 sm:px-6 py-24 scroll-mt-24 min-h-screen">
       <div className="mx-auto max-w-3xl">
         {/* Top Navigation Links */}
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">

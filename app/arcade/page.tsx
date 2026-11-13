@@ -5,7 +5,7 @@ import { pixelLinkClass, pixelLinkStyle } from '@/components/ui/PixelButton'
 import { GlobalStarfield } from '@/components/layout/GlobalStarfield'
 
 export const metadata: Metadata = {
-  title: 'Arcade — Void Miner | Zenith',
+  title: 'Arcade — Void Miner',
   description: 'Play Void Miner: Asteroid Harvester — 360° Zero-G Newtonian space mining arcade simulator.',
 }
 
@@ -13,7 +13,7 @@ export default function ArcadePage() {
   return (
     <>
       <GlobalStarfield starCount={120} />
-      <main className="relative z-10 min-h-screen px-4 sm:px-6 py-20 overflow-hidden">
+      <main id="main-content" tabIndex={-1} className="relative z-10 outline-none min-h-screen px-4 sm:px-6 py-20 overflow-hidden">
         <div className="relative z-10 mx-auto max-w-5xl">
           {/* Navigation & Header */}
           <div className="mb-8 flex flex-wrap items-center justify-between gap-4">

@@ -168,7 +168,7 @@ export function Transmission() {
 
       <div className="mx-auto max-w-xl">
         <PixelPanel variant="nebula" className="p-6 md:p-8 shadow-[6px_6px_0_0_#000]">
-          <form onSubmit={handleSubmit} noValidate className="space-y-6 text-left">
+          <form method="post" onSubmit={handleSubmit} noValidate className="space-y-6 text-left">
             {/* Hidden honeypot field for bot protection */}
             <input type="checkbox" name="botcheck" className="hidden" style={{ display: 'none' }} tabIndex={-1} autoComplete="off" />
 
