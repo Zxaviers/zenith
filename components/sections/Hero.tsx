@@ -35,7 +35,7 @@ export function Hero() {
   return (
     <section
       id="home"
-      className="relative flex min-h-[92vh] items-center px-6 pb-20 pt-32 scroll-mt-24"
+      className="relative flex min-h-[92vh] items-center overflow-x-clip px-6 pb-20 pt-32 scroll-mt-24"
       style={{ color: 'var(--color-starchart)' }}
     >
       <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-12 lg:grid-cols-2">
