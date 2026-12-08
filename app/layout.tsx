@@ -63,7 +63,10 @@ export const metadata: Metadata = {
   },
   // './' resolves against metadataBase + the current route, so every page gets its own
   // canonical and og:url instead of inheriting the home page URL.
-  alternates: { canonical: './' },
+  alternates: {
+    canonical: './',
+    types: { 'application/rss+xml': '/feed.xml' },
+  },
   openGraph: {
     title: `${siteConfig.handle} | ${siteConfig.name}`,
     description: `Portfolio ${siteConfig.handle} (${siteConfig.name}) — ${siteConfig.role} at ${siteConfig.university}.`,

@@ -1,4 +1,8 @@
 import { NextResponse } from 'next/server'
+import { checkRateLimit, getClientIp } from '@/lib/rateLimit'
+
+// Max emails forwarded to the gateway per IP within the window (best-effort, see lib/rateLimit.ts)
+const RATE_LIMIT = { limit: 5, windowMs: 10 * 60 * 1000 }
 
 export async function POST(req: Request) {
   try {
@@ -97,7 +101,19 @@ export async function POST(req: Request) {
       })
     }
 
-    // 4. Web3Forms Forwarding
+    // 4. Rate limit — only requests that would actually send an email count against the quota
+    const rate = checkRateLimit(getClientIp(req), RATE_LIMIT)
+    if (!rate.allowed) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: 'Too many transmissions in a short time. Please try again later or email me directly.',
+        },
+        { status: 429, headers: { 'Retry-After': String(rate.retryAfterSeconds) } }
+      )
+    }
+
+    // 5. Web3Forms Forwarding
     const response = await fetch('https://api.web3forms.com/submit', {
       method: 'POST',
       headers: {
