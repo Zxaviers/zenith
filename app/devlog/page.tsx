@@ -7,7 +7,7 @@ import { GlobalStarfield } from '@/components/layout/GlobalStarfield'
 import { BookOpen, ArrowLeft, Home, Send } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: 'Devlog | Zenith — Rizky Mardhani',
+  title: 'Devlog — Rizky Mardhani',
   description: 'Technical notes, IoT system architecture, and web engineering by Rizky Mardhani.',
 }
 
@@ -15,7 +15,7 @@ export default function DevlogListPage() {
   return (
     <>
       <GlobalStarfield starCount={130} />
-      <section className="relative z-10 px-4 sm:px-6 py-24 min-h-screen">
+      <section id="main-content" tabIndex={-1} className="relative z-10 outline-none px-4 sm:px-6 py-24 min-h-screen">
         {/* Background ambient glow */}
         <div
           className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 h-[500px] w-[700px] rounded-full"

@@ -18,7 +18,7 @@ export async function generateMetadata({
   const { slug } = await params
   const project = projects.find((p) => p.slug === slug)
   if (!project) return {}
-  return { title: `${project.title} — ${project.desc} | Zenith` }
+  return { title: `${project.title} — ${project.desc}` }
 }
 
 export default async function ProjectDetailPage({
@@ -32,7 +32,7 @@ export default async function ProjectDetailPage({
   if (!project || project.comingSoon) notFound()
 
   return (
-    <section className="relative px-6 py-24">
+    <section id="main-content" tabIndex={-1} className="relative outline-none px-6 py-24">
       <PixelPanel variant="nebula" className="mx-auto max-w-4xl text-left">
         <Link
           href="/#mission-log"

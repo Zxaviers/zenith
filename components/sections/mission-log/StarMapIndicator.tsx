@@ -24,7 +24,7 @@ export function StarMapIndicator({
           aria-current={i === active ? true : undefined}
           onClick={() => onDotClick(i)}
           className="relative flex items-center justify-center transition-all focus-visible:outline-none"
-          style={{ width: 28, height: 12 }}
+          style={{ width: 28, height: 24 }}
         >
           {i > 0 && (
             <div

@@ -27,7 +27,7 @@ export default function Home() {
       <GlobalStarfield starCount={160} />
       <Navbar />
 
-      <main className="relative z-10 scroll-smooth transition-all duration-300">
+      <main id="main-content" tabIndex={-1} className="relative z-10 outline-none scroll-smooth transition-all duration-300">
         <Hero />
         <MissionControl />
         <Constellation />

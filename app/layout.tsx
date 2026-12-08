@@ -61,10 +61,13 @@ export const metadata: Metadata = {
     ],
     shortcut: ['/sprites/cozy/planet.jpg'],
   },
+  // './' resolves against metadataBase + the current route, so every page gets its own
+  // canonical and og:url instead of inheriting the home page URL.
+  alternates: { canonical: './' },
   openGraph: {
     title: `${siteConfig.handle} | ${siteConfig.name}`,
     description: `Portfolio ${siteConfig.handle} (${siteConfig.name}) — ${siteConfig.role} at ${siteConfig.university}.`,
-    url: siteConfig.socials.liveSite,
+    url: './',
     siteName: siteConfig.handle,
     locale: 'en_US',
     type: 'website',
@@ -123,6 +126,12 @@ export default function RootLayout({
         />
       </head>
       <body className="antialiased overflow-x-hidden min-h-screen bg-[var(--color-void)] text-[var(--color-starchart)]">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-lg focus:bg-[var(--color-star)] focus:px-4 focus:py-2 focus:font-stat focus:text-sm focus:text-[var(--color-void)]"
+        >
+          Skip to main content
+        </a>
         {children}
         <script
           type="application/ld+json"

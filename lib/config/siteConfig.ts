@@ -16,6 +16,6 @@ export const siteConfig = {
     linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL || 'https://linkedin.com/in/rizky-mardhani1st',
     instagram: process.env.NEXT_PUBLIC_INSTAGRAM_URL || 'https://instagram.com/ryzennth_',
     email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || 'riskimardhani@gmail.com',
-    liveSite: process.env.NEXT_PUBLIC_LIVE_SITE_URL || 'https://zenithcode.my.id',
+    liveSite: process.env.NEXT_PUBLIC_LIVE_SITE_URL || 'https://www.zenithcode.my.id', // www is the canonical host; the apex domain redirects here
   },
 }

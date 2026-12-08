@@ -218,6 +218,10 @@ export function IoTWorkbench() {
   const [copied, setCopied] = useState(false)
   const [packetCount, setPacketCount] = useState(142)
   const [lastTxTime, setLastTxTime] = useState('0.12s ago')
+  // Wall-clock time must not be read during render: the server and the client would
+  // produce different JSON text and React would throw hydration error #418.
+  // Start with a fixed value and refresh it on the client after mount / each packet.
+  const [timestampUtc, setTimestampUtc] = useState(0)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const reducedMotion = useReducedMotion() ?? false
 
@@ -251,6 +255,11 @@ export function IoTWorkbench() {
     }, 3000)
     return () => clearInterval(timer)
   }, [])
+
+  // Stamp the simulated packet on the client only (see timestampUtc above)
+  useEffect(() => {
+    setTimestampUtc(Math.floor(Date.now() / 1000))
+  }, [packetCount, activeModuleId])
 
   // Live Oscilloscope Canvas Animation
   useEffect(() => {
@@ -335,7 +344,7 @@ export function IoTWorkbench() {
   const payloadJson = JSON.stringify(
     {
       topic: `zenith/node-01/${activeModule.id}`,
-      timestamp_utc: Math.floor(Date.now() / 1000),
+      timestamp_utc: timestampUtc,
       telemetry: activeModule.getMqttPayload(sensorValues),
     },
     null,
@@ -536,7 +545,7 @@ export function IoTWorkbench() {
                   <button
                     onClick={handleCopyCode}
                     type="button"
-                    className="flex items-center gap-1 px-2 py-0.5 rounded bg-[var(--color-nebula)] border border-white/15 text-[var(--color-starchart)] hover:text-[var(--color-star)] transition-colors cursor-pointer text-xs"
+                    className="flex items-center gap-1 px-2.5 py-1.5 rounded bg-[var(--color-nebula)] border border-white/15 text-[var(--color-starchart)] hover:text-[var(--color-star)] transition-colors cursor-pointer text-xs"
                   >
                     {copied ? <Check className="h-3 w-3 text-[var(--color-aurora)]" /> : <Copy className="h-3 w-3" />}
                     <span>{copied ? 'Copied!' : 'Copy Code'}</span>
