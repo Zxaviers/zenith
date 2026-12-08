@@ -12,7 +12,7 @@ export const siteConfig = {
   timezone: process.env.NEXT_PUBLIC_SITE_TIMEZONE || 'UTC+7',
 
   socials: {
-    github: process.env.NEXT_PUBLIC_GITHUB_URL || 'https://github.com/zxaviers',
+    github: process.env.NEXT_PUBLIC_GITHUB_URL || 'https://github.com/Zxaviers',
     linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL || 'https://linkedin.com/in/rizky-mardhani1st',
     instagram: process.env.NEXT_PUBLIC_INSTAGRAM_URL || 'https://instagram.com/ryzennth_',
     email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || 'riskimardhani@gmail.com',

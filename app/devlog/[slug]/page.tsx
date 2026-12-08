@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import { PixelPanel } from '@/components/ui/PixelPanel'
 import { devlogPosts } from '@/lib/data/devlogPosts'
 import { siteConfig } from '@/lib/config/siteConfig'
+import { buildDevlogJsonLd, serializeJsonLd } from '@/lib/seo'
 import { GlobalStarfield } from '@/components/layout/GlobalStarfield'
 import { Clock, ArrowLeft, Terminal, CheckCircle2, Home, Send } from 'lucide-react'
 
@@ -35,8 +36,17 @@ export default async function DevlogPostPage({
 
   if (!post) notFound()
 
+  const jsonLd = buildDevlogJsonLd(post, {
+    siteUrl: siteConfig.socials.liveSite,
+    authorName: siteConfig.name,
+  })
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
+      />
       <GlobalStarfield starCount={130} />
       <section id="main-content" tabIndex={-1} className="relative z-10 outline-none px-4 sm:px-6 py-24 scroll-mt-24 min-h-screen">
       <div className="mx-auto max-w-3xl">

@@ -21,3 +21,15 @@ jobs:
       - run: npm run lint
       - run: npm run test
       - run: npm run build:next
+
+      # End-to-end smoke tests against the production build just created:
+      # console errors (e.g. React hydration), titles/canonicals, sitemap, RSS, mobile overflow.
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-traces
+          path: test-results/
+          retention-days: 7

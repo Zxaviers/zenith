@@ -162,7 +162,7 @@ export function Maintenance() {
           </p>
           <div className="flex items-center justify-center gap-3">
             {[
-              { href: 'https://github.com/zxaviers', src: '/sprites/github.png', label: 'GitHub' },
+              { href: 'https://github.com/Zxaviers', src: '/sprites/github.png', label: 'GitHub' },
               { href: 'https://linkedin.com/in/rizky-mardhani1st', src: '/sprites/linkedin.png', label: 'LinkedIn' },
               { href: 'https://www.instagram.com/ryzennth_/', src: '/sprites/Instagram.png', label: 'Instagram' },
             ].map(({ href, src, label }) => (
