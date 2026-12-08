@@ -1,16 +1,21 @@
 // @vitest-environment node
-import { describe, it, expect, vi, afterEach } from 'vitest'
+import { describe, it, expect, vi, afterEach, beforeEach } from 'vitest'
 import { POST } from '@/app/api/transmission/route'
+import { resetRateLimit } from '@/lib/rateLimit'
 
-function createRequest(body: unknown) {
+function createRequest(body: unknown, extraHeaders: Record<string, string> = {}) {
   return new Request('http://localhost:3000/api/transmission', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', ...extraHeaders },
     body: JSON.stringify(body),
   })
 }
 
 describe('POST /api/transmission route handler', () => {
+  beforeEach(() => {
+    resetRateLimit()
+  })
+
   afterEach(() => {
     vi.unstubAllEnvs()
     vi.unstubAllGlobals()
@@ -175,6 +180,92 @@ describe('POST /api/transmission route handler', () => {
     expect(resMsg.status).toBe(400)
     const dataMsg = await resMsg.json()
     expect(dataMsg.message).toContain('5000 characters')
+  })
+
+  describe('rate limiting', () => {
+    const validBody = {
+      name: 'Explorer Rizky',
+      email: 'explorer@zenith.space',
+      message: 'Valid transmission payload meeting all length limits.',
+    }
+
+    function mockGateway() {
+      vi.stubEnv('NODE_ENV', 'production')
+      vi.stubEnv('WEB3FORMS_ACCESS_KEY', 'valid_test_access_key')
+      const fetchMock = vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({ success: true }),
+      })
+      vi.stubGlobal('fetch', fetchMock)
+      return fetchMock
+    }
+
+    it('allows 5 sends per IP, then answers 429 with Retry-After and does not call the gateway', async () => {
+      const fetchMock = mockGateway()
+      const headers = { 'x-real-ip': '203.0.113.7' }
+
+      for (let i = 0; i < 5; i++) {
+        const ok = await POST(createRequest(validBody, headers))
+        expect(ok.status).toBe(200)
+      }
+
+      const blocked = await POST(createRequest(validBody, headers))
+      expect(blocked.status).toBe(429)
+      expect(Number(blocked.headers.get('Retry-After'))).toBeGreaterThan(0)
+      const data = await blocked.json()
+      expect(data.success).toBe(false)
+      expect(data.message).toContain('Too many transmissions')
+      expect(fetchMock).toHaveBeenCalledTimes(5)
+    })
+
+    it('tracks each IP separately', async () => {
+      mockGateway()
+      for (let i = 0; i < 5; i++) {
+        await POST(createRequest(validBody, { 'x-real-ip': '203.0.113.7' }))
+      }
+      const blocked = await POST(createRequest(validBody, { 'x-real-ip': '203.0.113.7' }))
+      expect(blocked.status).toBe(429)
+
+      const other = await POST(createRequest(validBody, { 'x-real-ip': '198.51.100.9' }))
+      expect(other.status).toBe(200)
+    })
+
+    it('falls back to the first x-forwarded-for address when x-real-ip is absent', async () => {
+      mockGateway()
+      const headers = { 'x-forwarded-for': '192.0.2.1, 10.0.0.1' }
+      for (let i = 0; i < 5; i++) await POST(createRequest(validBody, headers))
+      const blocked = await POST(createRequest(validBody, headers))
+      expect(blocked.status).toBe(429)
+    })
+
+    it('frees the quota once the window has passed', async () => {
+      vi.useFakeTimers({ toFake: ['Date'] })
+      try {
+        mockGateway()
+        const headers = { 'x-real-ip': '203.0.113.7' }
+        for (let i = 0; i < 5; i++) await POST(createRequest(validBody, headers))
+        expect((await POST(createRequest(validBody, headers))).status).toBe(429)
+
+        vi.setSystemTime(Date.now() + 10 * 60 * 1000 + 1000)
+        expect((await POST(createRequest(validBody, headers))).status).toBe(200)
+      } finally {
+        vi.useRealTimers()
+      }
+    })
+
+    it('does not spend quota on invalid requests', async () => {
+      const fetchMock = mockGateway()
+      const headers = { 'x-real-ip': '203.0.113.7' }
+
+      for (let i = 0; i < 20; i++) {
+        const bad = await POST(createRequest({ ...validBody, email: 'nope' }, headers))
+        expect(bad.status).toBe(400)
+      }
+
+      const ok = await POST(createRequest(validBody, headers))
+      expect(ok.status).toBe(200)
+      expect(fetchMock).toHaveBeenCalledTimes(1)
+    })
   })
 
   it('rejects null, array, or non-object payloads with 400', async () => {
