@@ -235,8 +235,8 @@ export function FlightPath() {
               </div>
               <ul className="space-y-2.5 font-stat text-xs md:text-sm">
                 {[
-                  { label: 'Level',        value: 'Lv. 21 · 94% XP',              highlight: true },
-                  { label: 'Focus',        value: 'IoT and Web Integration',       highlight: false },
+                  { label: 'Level',        value: `Lv. ${siteConfig.levelNumber} · ${siteConfig.levelXp}% XP`, highlight: true },
+                  { label: 'Focus',        value: siteConfig.focus,               highlight: false },
                   { label: 'Based in',     value: siteConfig.location,           highlight: false },
                 ].map(({ label, value, highlight }) => (
                   <li key={label} className="flex justify-between border-b border-white/5 pb-1.5 last:border-0">

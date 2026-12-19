@@ -19,15 +19,15 @@ const INQUIRIES: { title: string; dialogue: Dialogue[] }[] = [
     dialogue: [
       {
         speaker: 'Rizky',
-        text: "Hey! I'm Rizky Mardhani — welcome to Zenith. I build things at the intersection of modern web apps and embedded IoT hardware.",
+        text: "Hey! I'm Rizky Mardhani — welcome to Zenith. I'm a frontend developer in the making, and I build embedded IoT prototypes on the side.",
       },
       {
         speaker: 'Zenith',
-        text: 'Zenith here — full-stack applications, custom firmware, and tactile hardware engineering. One platform, two worlds.',
+        text: 'Zenith here — React and Next.js interfaces first, with ESP32 firmware and sensors for the hardware side.',
       },
       {
         speaker: 'Rizky',
-        text: 'The goal? Turn raw sensor telemetry and responsive web interfaces into experiences that feel seamless and delightful.',
+        text: 'The goal? Ship fast, accessible interfaces, and keep building hardware to stay close to how things really work.',
       },
     ],
   },
@@ -36,11 +36,11 @@ const INQUIRIES: { title: string; dialogue: Dialogue[] }[] = [
     dialogue: [
       {
         speaker: 'Zenith',
-        text: 'Zenith here — Rizky is studying Computer Engineering at Brawijaya University, mastering microcontrollers (ESP32, Arduino) alongside modern web tech (React, Next.js, TypeScript).',
+        text: 'Zenith here — Rizky is studying Computer Engineering at Brawijaya University, focused on frontend development with React, Next.js and TypeScript, with ESP32 and MQTT as a second track.',
       },
       {
         speaker: 'Rizky',
-        text: 'Focused on Embedded Systems, wireless sensor networks, and building fast, responsive full-stack applications.',
+        text: "I've also built a Docker-based data pipeline (PID-D-01, team of 3) and an ESP32-S3 heart-rate sensor with Ascon-128 encryption for a course.",
       },
     ],
   },
@@ -49,7 +49,7 @@ const INQUIRIES: { title: string; dialogue: Dialogue[] }[] = [
     dialogue: [
       {
         speaker: 'Rizky',
-        text: "Right now I'm focused on shipping performant web tools, developing custom PCB architectures, and refining interactive user interfaces.",
+        text: "Right now I'm building ZenSpace and JKT48 Vault, and I'm looking for a frontend developer internship.",
       },
       {
         speaker: 'Zenith',
@@ -135,7 +135,7 @@ export function MissionControl() {
             <span className="tracking-wide">OPERATOR DOSSIER</span>
           </div>
           <p className="font-body text-base md:text-lg text-[var(--color-starchart)] leading-relaxed">
-            I&apos;m Rizky Mardhani, a Computer Engineering student at Brawijaya University (FILKOM). I build web apps with React, Next.js and TypeScript, and embedded IoT hardware with ESP32, MQTT and custom PCBs. Right now I&apos;m building ZenSpace and JKT48 Vault and working on custom PCB designs.
+            I&apos;m Rizky Mardhani, a Computer Engineering student at Brawijaya University (FILKOM). I&apos;m focused on frontend development with React, Next.js and TypeScript. I was project manager and frontend developer of the Desa Balerejo village website, and I also build IoT prototypes with ESP32 and MQTT. Right now I&apos;m building ZenSpace and JKT48 Vault.
           </p>
         </PixelPanel>
 

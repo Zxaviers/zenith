@@ -54,7 +54,7 @@ export default function StyleGuidePage() {
             longer text stays comfortably readable.
           </p>
           <p className="font-stat text-xl text-ink md:text-2xl">
-            Stat/tag — VT323 — Lv. 20 · React · ESP32 · 3.73 GPA
+            Stat/tag — VT323 — Lv. 22 · React · ESP32 · 3.73 GPA
           </p>
         </div>
       </section>
