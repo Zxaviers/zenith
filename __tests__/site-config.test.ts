@@ -36,3 +36,12 @@ describe('role cannot be overridden by a stale environment variable', () => {
     vi.unstubAllEnvs()
   })
 })
+
+describe('social share card', () => {
+  const og = readFileSync(join('app', 'opengraph-image.tsx'), 'utf8')
+  it('uses the frontend-first tagline, not the old IoT one', () => {
+    expect(og).toContain('FRONTEND DEVELOPER')
+    expect(og).not.toMatch(/IOT TELEMETRY/)
+    expect(og).not.toMatch(/ESP32 \/ IOT/)
+  })
+})

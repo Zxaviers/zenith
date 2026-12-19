@@ -25,7 +25,7 @@ export const projects: Project[] = [
     solution:
       'A Next.js monorepo. I was the project manager and frontend developer; a teammate handled DevOps and repository setup.',
     learnings:
-      'First project where I managed the work as well as building the frontend, with a teammate owning DevOps.',
+      'Coordinated the work as project manager while building the frontend; a teammate owned DevOps.',
   },
   {
     slug: 'zenith',
@@ -53,7 +53,7 @@ export const projects: Project[] = [
     solution:
       'Rebuilt my earlier Laravel version in Next.js and TypeScript. It scores builds from published Blender Open Data results for 70 CPUs and 75 GPUs, and documents its sources and limits.',
     learnings:
-      "Practised stating a model's limits openly next to its result, and covering the scoring logic with Vitest.",
+      "Practised stating a model's limits openly next to its result, and covering the bottleneck API route and key components with Vitest.",
   },
   {
     slug: 'blink',
@@ -67,7 +67,7 @@ export const projects: Project[] = [
     solution:
       'A native Windows app written in Rust, shaped like a notch, that brings deadlines, music and quick controls together. Open source under MIT, with tagged releases (latest v0.3.2).',
     learnings:
-      'First project I took from code to public releases: packaging, versioning and release notes on GitHub.',
+      'Took it through tagged public releases (v0.3.0 to v0.3.2) with release notes on GitHub.',
   },
   {
     slug: 'jkt48-vault',

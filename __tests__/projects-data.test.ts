@@ -32,3 +32,9 @@ describe('projects match the Dec 2026 CV', () => {
     expect(b.solution).toMatch(/teammate.*devops/i)
   })
 })
+
+describe('project claims stay defensible', () => {
+  it('makes no unverifiable "first project" claims', () => {
+    for (const p of projects) expect(p.learnings ?? '', p.title).not.toMatch(/\bfirst project\b/i)
+  })
+})
