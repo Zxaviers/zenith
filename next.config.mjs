@@ -9,6 +9,15 @@ const nextConfig = {
   eslint: {
     ignoreDuringBuilds: true,
   },
+  // Project pages retired from the portfolio (the CV no longer lists them). Old links and
+  // search results land on the Mission Log instead of a 404.
+  async redirects() {
+    return ['pcb-custom-malang', 'bootstrap-portfolio'].map((slug) => ({
+      source: `/projects/${slug}`,
+      destination: '/#mission-log',
+      permanent: true,
+    }))
+  },
   // Security Headers configuration
   async headers() {
     return [

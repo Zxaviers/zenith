@@ -29,10 +29,10 @@ export default function Home() {
 
       <main id="main-content" tabIndex={-1} className="relative z-10 outline-none scroll-smooth transition-all duration-300">
         <Hero />
+        <MissionLog />
         <MissionControl />
         <Constellation />
         <FlightPath />
-        <MissionLog />
         <IoTWorkbench />
         <Transmission />
       </main>

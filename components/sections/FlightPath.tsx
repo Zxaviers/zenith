@@ -21,39 +21,39 @@ const MILESTONES: Milestone[] = [
     period: 'Now',
     title: 'Computer Engineering',
     organization: 'Brawijaya University',
-    duration: '2023 — Present',
+    duration: 'Aug 2024 — Present',
     description: [
-      'Pursuing Computer Engineering with a strong focus on embedded hardware, microcontrollers, and computer architecture.',
-      'Active in faculty laboratory practicums and department technical events.',
+      'Computer Engineering student (5th semester) with a frontend focus, alongside embedded hardware and computer architecture coursework.',
+      'Project Manager & Frontend Developer of the Desa Balerejo website (MMD FILKOM UB 2026); member of the Maintenance Division, MGM Laboratory.',
+    ],
+  },
+  {
+    period: 'Web',
+    title: 'Frontend Web Development',
+    organization: 'Projects & Open Source',
+    duration: '2024 — Present',
+    description: [
+      'Built web apps with React, Next.js, and TypeScript, including the Desa Balerejo village site and BChecker.',
+      'Crafted custom design systems, responsive interfaces, and accessible web experiences.',
     ],
   },
   {
     period: 'Hardware',
     title: 'IoT & Hardware Prototyping',
-    organization: 'Independent Projects',
+    organization: 'Course & Team Projects',
     duration: '2024 — Present',
     description: [
-      'Built automated sorting and sensor telemetry nodes with ESP32, optical sensors, and MQTT.',
-      'Designed custom PCB layouts and built real-time monitoring web dashboards.',
-    ],
-  },
-  {
-    period: 'Web',
-    title: 'Full-Stack Web Engineering',
-    organization: 'Open Source & Projects',
-    duration: '2023 — Present',
-    description: [
-      'Built high-performance web apps using React, Next.js, and TypeScript.',
-      'Crafted custom design systems, responsive interfaces, and accessible web experiences.',
+      'PID-D-01 (team of 3): a Docker-based CNC predictive-maintenance data pipeline with MQTT, Kafka, Spark, Airflow, PostgreSQL, and Grafana.',
+      'An ESP32-S3 heart-rate/SpO2 sensor with Ascon-128 encryption over MQTT/TLS, for the Information Security course.',
     ],
   },
 ]
 
 const BADGES = [
-  { icon: '🎓', title: 'UB Student',  detail: 'Computer Eng' },
-  { icon: '🛠️', title: 'IoT Builder', detail: 'ESP32 & Sensors' },
   { icon: '🚀', title: 'Web Shipper', detail: 'React / Next.js' },
-  { icon: '📟', title: 'PCB Crafter', detail: 'Schematic Design' },
+  { icon: '🎓', title: 'UB Student',  detail: 'Computer Eng' },
+  { icon: '🧭', title: 'Team Lead',   detail: 'Balerejo PM' },
+  { icon: '🛠️', title: 'IoT Builder', detail: 'ESP32 & Sensors' },
   { icon: '🎪', title: 'Event Staff', detail: 'UB Events' },
   { icon: '👾', title: 'Retro Gamer', detail: 'Arcade Vault' },
 ]
@@ -235,8 +235,8 @@ export function FlightPath() {
               </div>
               <ul className="space-y-2.5 font-stat text-xs md:text-sm">
                 {[
-                  { label: 'Level',        value: 'Lv. 21 · 94% XP',              highlight: true },
-                  { label: 'Focus',        value: 'IoT and Web Integration',       highlight: false },
+                  { label: 'Level',        value: `Lv. ${siteConfig.levelNumber} · ${siteConfig.levelXp}% XP`, highlight: true },
+                  { label: 'Focus',        value: siteConfig.focus,               highlight: false },
                   { label: 'Based in',     value: siteConfig.location,           highlight: false },
                 ].map(({ label, value, highlight }) => (
                   <li key={label} className="flex justify-between border-b border-white/5 pb-1.5 last:border-0">

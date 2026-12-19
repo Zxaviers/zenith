@@ -27,10 +27,10 @@ export type NavItem =
   | { type: 'route'; label: string; href: string; hint: string; icon?: string; badge?: string }
 
 const NAV_ITEMS: NavItem[] = [
+  { type: 'section', label: 'Projects',   id: 'mission-log',         hint: 'Mission Log' },
   { type: 'section', label: 'About',      id: 'mission-control',     hint: 'Mission Control' },
   { type: 'section', label: 'Skills',     id: 'constellation',       hint: 'Constellation' },
   { type: 'section', label: 'Experience', id: 'flight-path',         hint: 'Flight Path' },
-  { type: 'section', label: 'Projects',   id: 'mission-log',         hint: 'Mission Log' },
   { type: 'section', label: 'IoT Lab',    id: 'iot-workbench',       hint: 'Hardware Lab' },
   { type: 'route',   label: 'Devlog',     href: '/devlog',           hint: 'Engineering Logs', icon: '📖' },
   { type: 'section', label: 'Contact',    id: 'send-a-transmission', hint: 'Transmission' },

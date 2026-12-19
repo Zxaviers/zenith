@@ -4,11 +4,16 @@
 export const siteConfig = {
   name: process.env.NEXT_PUBLIC_SITE_NAME || 'Rizky Mardhani',
   handle: process.env.NEXT_PUBLIC_SITE_HANDLE || 'Zenith',
-  role: process.env.NEXT_PUBLIC_SITE_ROLE || 'Web Enthusiast & IoT Embedded Explorer',
+  // Not env-driven on purpose: NEXT_PUBLIC_* values are baked at build time, and a leftover
+  // NEXT_PUBLIC_SITE_ROLE on Vercel kept the old headline alive. Change it here.
+  role: 'Frontend Developer & Computer Engineering Student',
   location: process.env.NEXT_PUBLIC_SITE_LOCATION || 'Indonesia 🇮🇩',
   university: process.env.NEXT_PUBLIC_SITE_UNIVERSITY || 'Brawijaya University',
-  level: 'Lv. 21 Explorer',
-  focus: 'IoT and Web Integration',
+  // Level = age. Bump both numbers on 6 December; this is the only place they live.
+  levelNumber: 22,
+  levelXp: 4, // flavour only: roughly how far past the birthday we are
+  level: 'Lv. 22 Explorer',
+  focus: 'Frontend Web · IoT Prototyping',
   timezone: process.env.NEXT_PUBLIC_SITE_TIMEZONE || 'UTC+7',
 
   socials: {

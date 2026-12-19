@@ -14,34 +14,60 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    slug: 'pcb-custom-malang',
-    title: 'PCB Custom Malang',
-    desc: 'Advanced circuitry showcase and custom fabrication platform for localized sensor arrays.',
-    preview: '/sprites/Preview1.webp',
-    link: 'https://pcb-custom-malang.web.app/',
-    repo: 'https://github.com/Zxaviers',
-    techStack: ['React', 'Tailwind CSS', 'Netlify', 'Vercel'],
+    slug: 'desa-balerejo',
+    title: 'Desa Balerejo Website',
+    desc: 'Official website for Desa Balerejo, Blitar: village profile and a catalog of local businesses (UMKM), built for MMD FILKOM UB 2026.',
+    link: 'https://balerejo.com',
+    // No `repo`: the public GitHub repo is a fork of a teammate's, so it would not show my own commits.
+    techStack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Monorepo'],
     problem:
-      'PCB Custom Malang needed an online presence to showcase their custom PCB fabrication services to prospective clients, without relying on manual one-to-one outreach.',
+      'The village needed an official online presence: a village profile and a place to list its local businesses (UMKM), as part of the MMD FILKOM UB 2026 program.',
     solution:
-      'Built as a responsive showcase site using React and Tailwind CSS, hosted on Netlify with a CI/CD pipeline via GitHub and Vercel for fast, consistent deployments.',
+      'A Next.js monorepo. I was the project manager and frontend developer; a teammate handled DevOps and repository setup.',
     learnings:
-      'First experience handling a client-facing project end to end — from understanding the client business needs, to translating them into a clear page structure, to setting up an automated deployment flow.',
+      'Coordinated the work as project manager while building the frontend; a teammate owned DevOps.',
   },
   {
-    slug: 'bootstrap-portfolio',
-    title: 'Bootstrap Portfolio',
-    desc: 'Fundamental responsive web portfolio showcasing initial development explorations and core styling.',
-    preview: '/sprites/Preview2.webp',
-    link: 'https://zxaviers.github.io/Personal/',
-    repo: 'https://github.com/Zxaviers/Personal',
-    techStack: ['HTML5', 'CSS3', 'Bootstrap'],
+    slug: 'zenith',
+    title: 'Zenith (this site)',
+    desc: 'Personal portfolio reworked from an earlier React site into a Next.js 15 app: design system, devlog with RSS, rate-limited contact form and a Playwright smoke suite in CI.',
+    link: 'https://www.zenithcode.my.id',
+    repo: 'https://github.com/Zxaviers/zenith',
+    techStack: ['Next.js 15', 'TypeScript', 'Tailwind CSS', 'Vitest', 'Playwright', 'Vercel'],
     problem:
-      'Before this React/Tailwind site existed, I needed a simple online portfolio to start presenting myself and early projects while still learning web development.',
+      'My earlier portfolio was a plain React app. I wanted a site with proper SEO, an accessible interface and a devlog, on a framework I could test and deploy automatically.',
     solution:
-      'The first portfolio was built with HTML, CSS, and Bootstrap, deployed via GitHub Pages — focused on fundamentals: responsive layout, tidy content structure, and a simple deploy process without complex build tooling.',
+      'Rebuilt in Next.js 15 with TypeScript and Tailwind 4 around a pixel-art design system. Added a devlog with an RSS feed and BlogPosting JSON-LD, a rate-limited contact form (5 sends per 10 minutes per IP), and Vitest plus a Playwright smoke suite that runs in CI after the production build.',
     learnings:
-      'The starting point for understanding web development basics before moving to modern frameworks like React — a reminder of how far things have come since this project was built.',
+      'Hydration and canonical-host bugs, plus a build-time environment variable mix-up on Vercel, taught me to check the live site after each deploy and not only the pull request.',
+  },
+  {
+    slug: 'bchecker',
+    title: 'BChecker',
+    desc: 'CPU/GPU bottleneck estimator rebuilt from an earlier Laravel version. It uses published Blender Open Data scores for 70 CPUs and 75 GPUs, with sources and limits documented.',
+    link: 'https://bchecker-next.vercel.app',
+    repo: 'https://github.com/Zxaviers/bchecker-next',
+    techStack: ['Next.js', 'TypeScript', 'Vitest', 'Vercel'],
+    problem:
+      'I wanted a CPU/GPU bottleneck estimate that shows where its numbers come from and where it can be wrong.',
+    solution:
+      'Rebuilt my earlier Laravel version in Next.js and TypeScript. It scores builds from published Blender Open Data results for 70 CPUs and 75 GPUs, and documents its sources and limits.',
+    learnings:
+      "Practised stating a model's limits openly next to its result, and covering the bottleneck API route and key components with Vitest.",
+  },
+  {
+    slug: 'blink',
+    title: 'Blink',
+    desc: 'Windows desktop "notch" for deadlines, music and quick controls, written in Rust; open source (MIT).',
+    link: 'https://github.com/Zxaviers/blink-notch/releases',
+    repo: 'https://github.com/Zxaviers/blink-notch',
+    techStack: ['Rust', 'Windows'],
+    problem:
+      'I wanted my deadlines, music and quick controls in one small, always-available spot on Windows.',
+    solution:
+      'A native Windows app written in Rust, shaped like a notch, that brings deadlines, music and quick controls together. Open source under MIT, with tagged releases (latest v0.3.2).',
+    learnings:
+      'Took it through tagged public releases (v0.3.0 to v0.3.2) with release notes on GitHub.',
   },
   {
     slug: 'jkt48-vault',

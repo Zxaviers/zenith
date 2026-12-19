@@ -117,7 +117,7 @@ export default async function Image() {
               marginBottom: '24px',
             }}
           >
-            SYSTEMS & WEB ENGINEERING // IOT TELEMETRY
+            FRONTEND DEVELOPER // WEB & UI
           </div>
 
           <div
@@ -159,7 +159,7 @@ export default async function Image() {
           }}
         >
           <div style={{ display: 'flex', gap: '12px' }}>
-            {['REACT', 'NEXT.JS 15', 'ESP32 / IOT', 'TAILWIND', 'TYPESCRIPT'].map((tech) => (
+            {['REACT', 'NEXT.JS 15', 'TYPESCRIPT', 'TAILWIND', 'VERCEL'].map((tech) => (
               <div
                 key={tech}
                 style={{
