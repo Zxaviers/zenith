@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { siteConfig } from '@/lib/config/siteConfig'
@@ -24,5 +24,15 @@ describe('site identity', () => {
       .flatMap(sources)
       .filter((f) => /Lv\. 2[01]\b/.test(readFileSync(f, 'utf8')))
     expect(offenders).toEqual([])
+  })
+})
+
+describe('role cannot be overridden by a stale environment variable', () => {
+  it('ignores NEXT_PUBLIC_SITE_ROLE (Vercel still has the old headline set)', async () => {
+    vi.stubEnv('NEXT_PUBLIC_SITE_ROLE', 'Web Enthusiast & IoT Embedded Explorer')
+    vi.resetModules()
+    const { siteConfig: fresh } = await import('@/lib/config/siteConfig')
+    expect(fresh.role).toMatch(/^Frontend Developer/)
+    vi.unstubAllEnvs()
   })
 })

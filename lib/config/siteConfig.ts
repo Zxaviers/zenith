@@ -4,7 +4,9 @@
 export const siteConfig = {
   name: process.env.NEXT_PUBLIC_SITE_NAME || 'Rizky Mardhani',
   handle: process.env.NEXT_PUBLIC_SITE_HANDLE || 'Zenith',
-  role: process.env.NEXT_PUBLIC_SITE_ROLE || 'Frontend Developer & Computer Engineering Student',
+  // Not env-driven on purpose: NEXT_PUBLIC_* values are baked at build time, and a leftover
+  // NEXT_PUBLIC_SITE_ROLE on Vercel kept the old headline alive. Change it here.
+  role: 'Frontend Developer & Computer Engineering Student',
   location: process.env.NEXT_PUBLIC_SITE_LOCATION || 'Indonesia 🇮🇩',
   university: process.env.NEXT_PUBLIC_SITE_UNIVERSITY || 'Brawijaya University',
   // Level = age. Bump both numbers on 6 December; this is the only place they live.
