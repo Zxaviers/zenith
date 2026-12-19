@@ -19,7 +19,7 @@ export const projects: Project[] = [
     desc: 'Official website for Desa Balerejo, Blitar: village profile and a catalog of local businesses (UMKM), built for MMD FILKOM UB 2026.',
     link: 'https://balerejo.com',
     // No `repo`: the public GitHub repo is a fork of a teammate's, so it would not show my own commits.
-    techStack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Monorepo'],
+    techStack: ['Next.js', 'TypeScript', 'Tailwind CSS'],
     problem:
       'The village needed an official online presence: a village profile and a place to list its local businesses (UMKM), as part of the MMD FILKOM UB 2026 program.',
     solution:
@@ -59,7 +59,6 @@ export const projects: Project[] = [
     slug: 'blink',
     title: 'Blink',
     desc: 'Windows desktop "notch" for deadlines, music and quick controls, written in Rust; open source (MIT).',
-    link: 'https://github.com/Zxaviers/blink-notch/releases',
     repo: 'https://github.com/Zxaviers/blink-notch',
     techStack: ['Rust', 'Windows'],
     problem:
@@ -68,19 +67,6 @@ export const projects: Project[] = [
       'A native Windows app written in Rust, shaped like a notch, that brings deadlines, music and quick controls together. Open source under MIT, with tagged releases (latest v0.3.2).',
     learnings:
       'Took it through tagged public releases (v0.3.0 to v0.3.2) with release notes on GitHub.',
-  },
-  {
-    slug: 'jkt48-vault',
-    title: 'JKT48 Vault',
-    desc: 'Premium photo gallery & media archive powered by Google Drive storage and Google Sheets database, featuring masonry layout, member filtering, and full-size lightbox viewer.',
-    techStack: ['Next.js 15', 'TypeScript', 'Tailwind CSS', 'Google Drive API', 'Google Sheets API'],
-    problem:
-      'Needed a neat, fast, and easy-to-manage JKT48 photo gallery curation and archive platform without complicated paid database infrastructure.',
-    solution:
-      'Uses Google Drive as proxied file storage and Google Sheets as a dynamic database, wrapped in a modern Next.js 15 masonry-grid interface with member search, category filters, and a protected admin panel.',
-    learnings:
-      'Implemented proxied Google Drive API file streaming, Google Sheets API integration via a Google Cloud service account, and masonry layout performance optimization in the App Router.',
-    comingSoon: true,
   },
   {
     slug: 'zenspace',
@@ -93,6 +79,19 @@ export const projects: Project[] = [
       'A SaaS platform that merges multiple Google Drive accounts into one unified virtual vault with total quota aggregation, virtual file indexing, at-rest OAuth2 token encryption (AES-GCM), and automatic smart upload routing to the account with the most remaining quota.',
     learnings:
       'Designed the Drizzle ORM + Neon PostgreSQL schema for the Edge runtime, a secure multi-account OAuth2 architecture, and real-time quota sync.',
+    comingSoon: true,
+  },
+  {
+    slug: 'jkt48-vault',
+    title: 'JKT48 Vault',
+    desc: 'Premium photo gallery & media archive powered by Google Drive storage and Google Sheets database, featuring masonry layout, member filtering, and full-size lightbox viewer.',
+    techStack: ['Next.js 15', 'TypeScript', 'Tailwind CSS', 'Google Drive API', 'Google Sheets API'],
+    problem:
+      'Needed a neat, fast, and easy-to-manage JKT48 photo gallery curation and archive platform without complicated paid database infrastructure.',
+    solution:
+      'Uses Google Drive as proxied file storage and Google Sheets as a dynamic database, wrapped in a modern Next.js 15 masonry-grid interface with member search, category filters, and a protected admin panel.',
+    learnings:
+      'Implemented proxied Google Drive API file streaming, Google Sheets API integration via a Google Cloud service account, and masonry layout performance optimization in the App Router.',
     comingSoon: true,
   },
 ]

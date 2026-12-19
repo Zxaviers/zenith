@@ -8,7 +8,7 @@ describe('projects match the Dec 2026 CV', () => {
     expect(shipped.map((p) => p.slug)).toEqual(['desa-balerejo', 'zenith', 'bchecker', 'blink'])
   })
   it('keeps ZenSpace and JKT48 Vault as building-now', () => {
-    expect(projects.filter((p) => p.comingSoon).map((p) => p.slug).sort()).toEqual(['jkt48-vault', 'zenspace'])
+    expect(projects.filter((p) => p.comingSoon).map((p) => p.slug)).toEqual(['zenspace', 'jkt48-vault'])
   })
   it('drops the projects the CV dropped', () => {
     const slugs = projects.map((p) => p.slug)
@@ -30,6 +30,15 @@ describe('projects match the Dec 2026 CV', () => {
     expect(b.link).toBe('https://balerejo.com')
     expect(`${b.desc} ${b.solution}`).toMatch(/project manager/i)
     expect(b.solution).toMatch(/teammate.*devops/i)
+  })
+})
+
+describe('project cards say what they link to', () => {
+  it('no card offers a GitHub releases page as a "live" link', () => {
+    for (const p of projects) expect(p.link ?? '', p.title).not.toMatch(/\/releases/)
+  })
+  it('tech chips are technologies, not architecture notes', () => {
+    for (const p of projects) expect(p.techStack ?? [], p.title).not.toContain('Monorepo')
   })
 })
 

@@ -7,19 +7,19 @@
 
 ## 🌠 About Me
 
-- 🚀 Web Developer (React & Tailwind enjoyer)  
-- 🔧 IoT Engineering & Embedded Systems  
+- 🚀 Frontend Developer (React, Next.js, TypeScript & Tailwind)  
+- 🔧 IoT prototypes with ESP32 & MQTT  
 - 🎨 Pixel-art & Space-themed UI lover  
-- 🧠 Passionate about problem solving & coding  
+- 🧠 Computer Engineering student at Universitas Brawijaya  
 - 🌌 Constantly building my own digital galaxy
 
 ---
 
 ## ✨ Highlights
 
-- 🌐 Creator of **zxaviers.site**  
+- 🌐 Creator of **zenithcode.my.id** (this repo)  
 - 💻 Experience with **ESP32**, **Arduino**, **MPU6050**, **ADS1115**, embedded sensors  
-- 🛠 Builds interactive web apps + IoT prototypes  
+- 🛠 Builds accessible, tested web apps + IoT prototypes  
 - 🎮 Loves retro pixel art, shaders, and space-themed UI  
 
 ---
@@ -66,7 +66,7 @@
 
 ## 📫 Connect With Me
 
-- 🌐 Website: **https://zxaviers.site**  
+- 🌐 Website: **https://zenithcode.my.id**  
 - ✉️ Email: **riskimardhani@gmail.com**
 - 🅾  Instagram **https://instagram.com/sza.vy1st**
 

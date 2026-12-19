@@ -7,9 +7,10 @@ export const siteConfig = {
   // Not env-driven on purpose: NEXT_PUBLIC_* values are baked at build time, and a leftover
   // NEXT_PUBLIC_SITE_ROLE on Vercel kept the old headline alive. Change it here.
   role: 'Frontend Developer & Computer Engineering Student',
+  shortRole: 'Frontend Developer', // used in <title>, which search results cut off near 60 characters
   location: process.env.NEXT_PUBLIC_SITE_LOCATION || 'Indonesia 🇮🇩',
   university: process.env.NEXT_PUBLIC_SITE_UNIVERSITY || 'Brawijaya University',
-  // Level = age. Bump both numbers on 6 December; this is the only place they live.
+  // Level = age. On 6 December bump levelNumber and level, and reset levelXp to ~0; this is the only place they live.
   levelNumber: 22,
   levelXp: 4, // flavour only: roughly how far past the birthday we are
   level: 'Lv. 22 Explorer',

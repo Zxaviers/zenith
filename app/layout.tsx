@@ -47,10 +47,10 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.socials.liveSite),
   title: {
-    default: `${siteConfig.handle} | ${siteConfig.name} — ${siteConfig.role}`,
+    default: `${siteConfig.handle} | ${siteConfig.name} — ${siteConfig.shortRole}`,
     template: `%s | ${siteConfig.handle}`,
   },
-  description: `Portfolio ${siteConfig.handle} (${siteConfig.name}) — ${siteConfig.role} at ${siteConfig.university}.`,
+  description: `Portfolio ${siteConfig.handle} (${siteConfig.name}) — ${siteConfig.role}, ${siteConfig.university}.`,
   icons: {
     icon: [
       { url: '/sprites/cozy/planet.jpg', type: 'image/jpeg' },
@@ -69,7 +69,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: `${siteConfig.handle} | ${siteConfig.name}`,
-    description: `Portfolio ${siteConfig.handle} (${siteConfig.name}) — ${siteConfig.role} at ${siteConfig.university}.`,
+    description: `Portfolio ${siteConfig.handle} (${siteConfig.name}) — ${siteConfig.role}, ${siteConfig.university}.`,
     url: './',
     siteName: siteConfig.handle,
     locale: 'en_US',
@@ -78,7 +78,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: `${siteConfig.handle} | ${siteConfig.name}`,
-    description: `Portfolio ${siteConfig.handle} (${siteConfig.name}) — ${siteConfig.role} at ${siteConfig.university}.`,
+    description: `Portfolio ${siteConfig.handle} (${siteConfig.name}) — ${siteConfig.role}, ${siteConfig.university}.`,
   },
 }
 
@@ -90,7 +90,7 @@ const jsonLd = {
       '@id': `${siteConfig.socials.liveSite}/#person`,
       name: siteConfig.name,
       url: siteConfig.socials.liveSite,
-      description: `${siteConfig.role} at ${siteConfig.university}.`,
+      description: `${siteConfig.role}, ${siteConfig.university}.`,
       sameAs: [
         siteConfig.socials.github,
         siteConfig.socials.linkedin,
