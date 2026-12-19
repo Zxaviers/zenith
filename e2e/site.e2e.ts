@@ -140,3 +140,25 @@ test.describe('retired project URLs', () => {
     })
   }
 })
+
+test.describe('section order', () => {
+  test('Mission Log comes before Mission Control', async ({ page }) => {
+    await page.goto('/')
+    const before = await page.evaluate(() => {
+      const a = document.getElementById('mission-log')!
+      const b = document.getElementById('mission-control')!
+      return Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING)
+    })
+    expect(before).toBe(true)
+  })
+
+  test('the Projects nav link and the hero button both land on the Mission Log', async ({ page }) => {
+    await page.goto('/')
+    await page.waitForTimeout(1500)
+    await page.getByRole('link', { name: /^Projects/ }).first().click()
+    await expect(page.locator('#mission-log')).toBeInViewport()
+    await page.evaluate(() => window.scrollTo(0, 0))
+    await page.getByRole('link', { name: /Launch into Mission Log/ }).click()
+    await expect(page.locator('#mission-log')).toBeInViewport()
+  })
+})
