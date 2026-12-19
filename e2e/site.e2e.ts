@@ -130,3 +130,13 @@ test.describe('mobile layout (375px)', () => {
     })
   }
 })
+
+test.describe('retired project URLs', () => {
+  for (const slug of ['pcb-custom-malang', 'bootstrap-portfolio']) {
+    test(`/projects/${slug} permanently redirects to the Mission Log`, async ({ request }) => {
+      const res = await request.get(`/projects/${slug}`, { maxRedirects: 0 })
+      expect([301, 308]).toContain(res.status())
+      expect(res.headers()['location']).toContain('/#mission-log')
+    })
+  }
+})
