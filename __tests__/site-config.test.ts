@@ -1,4 +1,4 @@
-import { describe, it, expect, vi } from 'vitest'
+import { describe, it, expect, vi, afterEach } from 'vitest'
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { siteConfig } from '@/lib/config/siteConfig'
@@ -19,21 +19,30 @@ describe('site identity', () => {
     expect(siteConfig.levelNumber).toBe(22)
     expect(siteConfig.level).toBe('Lv. 22 Explorer')
   })
-  it('has no hard-coded stale level left in app, components or lib', () => {
+  it('keeps the level label and number in step', () => {
+    expect(siteConfig.level).toBe(`Lv. ${siteConfig.levelNumber} Explorer`)
+  })
+  it('has no hard-coded level literal outside siteConfig', () => {
     const offenders = ['app', 'components', 'lib']
       .flatMap(sources)
-      .filter((f) => /Lv\. 2[01]\b/.test(readFileSync(f, 'utf8')))
+      .filter((f) => !/siteConfig\.ts$/.test(f))
+      .filter((f) => /Lv\.\s*\d+/.test(readFileSync(f, 'utf8')))
     expect(offenders).toEqual([])
+  })
+  it('has a short role for the page title', () => {
+    expect(siteConfig.shortRole).toBe('Frontend Developer')
   })
 })
 
 describe('role cannot be overridden by a stale environment variable', () => {
+  afterEach(() => {
+    vi.unstubAllEnvs()
+  })
   it('ignores NEXT_PUBLIC_SITE_ROLE (Vercel still has the old headline set)', async () => {
     vi.stubEnv('NEXT_PUBLIC_SITE_ROLE', 'Web Enthusiast & IoT Embedded Explorer')
     vi.resetModules()
     const { siteConfig: fresh } = await import('@/lib/config/siteConfig')
     expect(fresh.role).toMatch(/^Frontend Developer/)
-    vi.unstubAllEnvs()
   })
 })
 

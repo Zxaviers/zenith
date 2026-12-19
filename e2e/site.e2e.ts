@@ -154,11 +154,19 @@ test.describe('section order', () => {
 
   test('the Projects nav link and the hero button both land on the Mission Log', async ({ page }) => {
     await page.goto('/')
-    await page.waitForTimeout(1500)
     await page.getByRole('link', { name: /^Projects/ }).first().click()
     await expect(page.locator('#mission-log')).toBeInViewport()
     await page.evaluate(() => window.scrollTo(0, 0))
     await page.getByRole('link', { name: /Launch into Mission Log/ }).click()
     await expect(page.locator('#mission-log')).toBeInViewport()
+  })
+})
+
+test.describe('home page metadata', () => {
+  test('title fits a search result and the description does not read as a job at the university', async ({ page }) => {
+    await page.goto('/')
+    expect((await page.title()).length).toBeLessThanOrEqual(60)
+    const description = await page.locator('meta[name="description"]').getAttribute('content')
+    expect(description).not.toMatch(/Student at/)
   })
 })

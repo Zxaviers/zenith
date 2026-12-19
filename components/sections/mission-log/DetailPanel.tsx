@@ -157,7 +157,7 @@ export function DetailPanel({ project, onClose }: DetailPanelProps) {
                 ⚡ Repo
               </PixelLink>
             )}
-            {project.slug && !project.repo && (
+            {project.slug && (
               <Link
                 href={`/projects/${project.slug}`}
                 onClick={() => portfolioSounds.playBlip(700)}

@@ -1,4 +1,5 @@
 import { PixelPanel } from '@/components/ui/PixelPanel'
+import { siteConfig } from '@/lib/config/siteConfig'
 import { PixelButton } from '@/components/ui/PixelButton'
 import { StarNode } from '@/components/ui/StarNode'
 import { StarfieldBackground } from '@/components/ui/StarfieldBackground'
@@ -54,7 +55,7 @@ export default function StyleGuidePage() {
             longer text stays comfortably readable.
           </p>
           <p className="font-stat text-xl text-ink md:text-2xl">
-            Stat/tag — VT323 — Lv. 22 · React · ESP32 · 3.48 GPA
+            Stat/tag — VT323 — Lv. {siteConfig.levelNumber} · React · ESP32 · 3.48 GPA
           </p>
         </div>
       </section>

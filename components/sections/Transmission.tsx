@@ -137,7 +137,7 @@ export function Transmission() {
                 <Sparkles className="h-3.5 w-3.5 text-[var(--color-star)]" />
               </h3>
               <p className="font-body text-xs md:text-sm text-[var(--color-ink-muted)] leading-relaxed mb-4">
-                Technical notes on 16-bit ESP32 ADC integration, the pcb-custom-malang client web showcase architecture, and the Web Audio API.
+                Technical notes on 16-bit ESP32 ADC integration, a client showcase-site case study, and the Web Audio API.
               </p>
             </div>
 

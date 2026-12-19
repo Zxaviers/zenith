@@ -14,10 +14,10 @@ import { portfolioSounds } from '@/lib/audio/retroSounds'
  * (No separate Home item — the logo already links home with aria-label "Zenith — home".
  *  The scroll-spy observer queries `section[id]` in the DOM, not this array,
  *  so removing Home does not break active-state tracking.)
- * 1. About (Mission Control)
- * 2. Skills (Constellation)
- * 3. Experience (Flight Path)
- * 4. Projects (Mission Log)
+ * 1. Projects (Mission Log)
+ * 2. About (Mission Control)
+ * 3. Skills (Constellation)
+ * 4. Experience (Flight Path)
  * 5. IoT Lab (Hardware Lab)
  * 6. Devlog (Engineering Logs)
  * 7. Contact (Transmission)
