@@ -47,7 +47,7 @@ Tonal layers + glows instead of soft shadows. Level 0 = void. Level 1 = nebula p
 
 ## 4. Component Guidelines & Micro-Interactions
 
-- **Hero:** organic **twinkling** gold starfield, nebula glows, gold "Lv. 20 Explorer" pill, pixel headline "Hello, I'm Rizky" (Rizky in comet), a **rotating typewriter** subtitle, comet + outlined CTAs, and a right-side orbit ring + illustrated cozy planet + floating rocket.
+- **Hero:** organic **twinkling** gold starfield, nebula glows, gold "Lv. 22 Explorer" pill, pixel headline "Hello, I'm Rizky" (Rizky in comet), a **rotating typewriter** subtitle, comet + outlined CTAs, and a right-side orbit ring + illustrated cozy planet + floating rocket.
 - **Navbar:** translucent nebula pill (blur + glow), rocket logo icon + pixel "Zenith" wordmark (comet), star-gold active underline, and an aurora "Open to work" status pill.
 - **Constellation (Skills):** star nodes glow **comet/gold** scaled by mastery, connected by dashed/solid gold asterism lines; side telemetry panel with a comet→star mastery bar.
 - **Mission Control (About):** cockpit com-link terminal — typewriter dialogue, live equalizer, gold "Continue" button.

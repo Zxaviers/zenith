@@ -51,8 +51,8 @@ const SKILL_SYSTEMS: Record<
     title: 'IoT & Embedded',
     subtitle: 'Microcontrollers, sensor networks & hardware firmware',
     skills: [
-      { id: 'esp32',      name: 'ESP32 Wi-Fi/BT',       level: 'Proficient', levelScore: 90, description: 'Dual-core microcontroller programming, HTTP/MQTT wireless, sensor interfacing, smart device firmware.', icon: '📡', x: 50, y: 32, category: 'iot' },
-      { id: 'arduino',    name: 'Arduino C++',           level: 'Proficient', levelScore: 88, description: 'Hardware abstraction, GPIO control, PWM signals, analog sensors, and rapid prototyping.', icon: '🔌', x: 25, y: 28, category: 'iot' },
+      { id: 'esp32',      name: 'ESP32 Wi-Fi/BT',       level: 'Familiar',   levelScore: 78, description: 'Dual-core microcontroller programming, HTTP/MQTT wireless, sensor interfacing, smart device firmware.', icon: '📡', x: 50, y: 32, category: 'iot' },
+      { id: 'arduino',    name: 'Arduino C++',           level: 'Familiar',   levelScore: 76, description: 'Hardware abstraction, GPIO control, PWM signals, analog sensors, and rapid prototyping.', icon: '🔌', x: 25, y: 28, category: 'iot' },
       { id: 'sensors',    name: 'Sensor Networks',       level: 'Familiar',   levelScore: 78, description: 'Interfacing ultrasonic, temperature, humidity, load cells, and optical encoders.', icon: '🧭', x: 75, y: 28, category: 'iot' },
       { id: 'pcb',        name: 'PCB Schematic Design',  level: 'Familiar',   levelScore: 78, description: 'Circuit routing, footprint creation, component selection, EasyEDA prototyping, and manufacturing prep.', icon: '📟', x: 50, y: 68, category: 'iot' },
       { id: 'cplusplus',  name: 'C / C++',              level: 'Familiar',   levelScore: 80, description: 'Low-level memory management, embedded algorithms, timing loops, and hardware driver development.', icon: '⚙️', x: 24, y: 62, category: 'iot' },
